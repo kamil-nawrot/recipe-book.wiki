@@ -1,0 +1,43 @@
+<p align="center">
+	<img width="200px" src="https://camo.githubusercontent.com/4a5cf2737f476f3f0ffcc918fc5bb36c7f9236dab7961401dd8b0642616fc3cd/68747470733a2f2f616e67756c61722e696f2f67656e6572617465642f696d616765732f6d61726b6574696e672f636f6e636570742d69636f6e732f636c692e706e67" />
+</p>
+
+# Angular CLI
+
+**Angular CLI** is a **command line interface** for creating, building, managing and testing projects written in Angular. It is a part of **Angular DevKit** - collection of tools and libraries intended for Angular developers. Codebase and more detailed instructions can be found on project's [Github repository](https://github.com/angular/angular-cli).
+
+## Installation
+
+**Angular CLI** can be installed using package manager like `yarn` or `npm`:
+
+`$ yarn add @angular/cli`
+`$ npm install -g @angular/cli`
+
+> **Note**: Angular CLI requires Node.js in order to run!
+
+## Usage
+After installing CLI globally, it can be run from the terminal using `ng` command, for example:
+
+`$ ng help`
+
+will display list of all available commands.
+
+### Setting up new project
+To create and start new blank Angular project, it is sufficient to enter:
+
+`$ ng new [PROJECT_NAME]`
+
+Now tool will ask several question regarding the project's specifications and required features, namely:
+	- Would you like to add Angular routing? (y/N)
+	- Which stylesheet format would you like to use? (CSS, SCSS, Sass, Less, Stylus)
+
+After answering these questions, CLI should start generating new project. After it's completed, we need to move to the projects directory and run it:
+
+`$ cd [PROJECT_NAME]`
+`$ ng serve`
+
+When the process finish, newly built site shall be available under `http://localhost:4200`. That's the best and most common way of generating Angular projects.
+
+<p align="center">
+	<img width="700px" src="https://angular.io/generated/images/guide/setup-local/app-works.png" />
+</p>
