@@ -18,4 +18,10 @@ let user: Person = {
 }
 ```
 
+Aliases can be also used in array type declarations without any additional modifications:
+
+```ts
+let users: Person[]
+```
+
 > **Note**: Aliases are pure **TypeScript** construct introduced for the sake of readability and for developer convenience, so they will vanish after compilation.
