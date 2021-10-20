@@ -1,6 +1,4 @@
-# Complex Types
-
-## Arrays
+# Arrays
 
 In order to declare a variable for storing an array of primitive values, we shall do it this way:
 
@@ -9,7 +7,7 @@ let shoppingList: string[]
 const users: number[] = [100017, 100056, 100099]
 ```
 
-## Objects
+# Objects
 
 If we will try to store an object, writing this operation like this will be correct for TS compiler, as it by default assigns the type of `any` to the `person` variable:
 
@@ -32,7 +30,7 @@ let person: {
 
 Now, any attempt to assign object with different pattern of fields will result in an error.
 
-## Arrays of Objects
+# Arrays of Objects
 
 Combining two before-mentioned types to store arrays of objects is straightforward and can be written as:
 
