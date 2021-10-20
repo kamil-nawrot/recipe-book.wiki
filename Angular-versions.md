@@ -1,4 +1,3 @@
-&nbsp;
 # Angular Versions
 
 By now, **Angular** project is developed for more than ten years. During that time, twelve official versions of the framework were released.
