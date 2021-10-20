@@ -1,5 +1,3 @@
-# Angular Project Structure
-
 After generating new project with `ng new` command, specified directory will be populated with files that build up initial Angular project.
 
 ` | e2e/` - directory for end-to-end testing \
