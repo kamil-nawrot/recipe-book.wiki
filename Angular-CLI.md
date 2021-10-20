@@ -2,8 +2,6 @@
 	<img width="200px" src="https://camo.githubusercontent.com/4a5cf2737f476f3f0ffcc918fc5bb36c7f9236dab7961401dd8b0642616fc3cd/68747470733a2f2f616e67756c61722e696f2f67656e6572617465642f696d616765732f6d61726b6574696e672f636f6e636570742d69636f6e732f636c692e706e67" />
 </p>
 
-# Angular CLI
-
 **Angular CLI** is a **command line interface** for creating, building, managing and testing projects written in Angular. It is a part of **Angular DevKit** - collection of tools and libraries intended for Angular developers. Codebase and more detailed instructions can be found on project's [Github repository](https://github.com/angular/angular-cli).
 
 ## Installation
