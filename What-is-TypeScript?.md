@@ -41,7 +41,7 @@ function add (a: number, b: number) {
 }
 ```
 
-Now, when someone will try to pass string to this function, they won't be able to compile the code and will se appropriate error message:
+Now, when someone will try to pass string to this function, they won't be able to compile the code and will see appropriate error message:
 
 ```diff
 - Argument of type 'string' is not assignable to parameter of type 'number'.
