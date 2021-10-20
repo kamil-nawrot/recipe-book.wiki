@@ -13,3 +13,11 @@ Compiler can be executed with the command:
 Even if compiler will throw some errors, the compilation will be completed and result `.js` files will be generated - this is the default configuration.
 
 ## Configuration
+
+Instead of compiling single **TypeScript** files one by one using above-mentioned command, it is possible to specify compiler configuration, where we will store information about files to compile and other compiler options. Running `npx tsc` command from a directory with `ts-config.json` file will compile all specified scripts according to the settings.
+
+## Worth-noting compiler options
+
+There are a plethore of options we can set within `ts-config.json` however most of them shall be managed by tools and not updated manually.
+- `"strict"` - enabling or disabling **strict mode** that will use all strict type-checking options
+- `"target"` - target JavaScript version (used for achieving compatibility with older browsers
