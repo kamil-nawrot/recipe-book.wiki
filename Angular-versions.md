@@ -1,5 +1,3 @@
-# Angular Versions
-
 By now, **Angular** project is developed for more than ten years. During that time, twelve official versions of the framework were released.
 
  - **AngularJS** (Angular 1) - first version of the framework, created in 2010; highly different from newer version; will lost support by the end of 2021.
