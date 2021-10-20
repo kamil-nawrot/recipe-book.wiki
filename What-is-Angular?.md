@@ -2,8 +2,6 @@
 	<img width="250px" src="https://angular.io/assets/images/logos/angular/angular.png" />
 </p>
 
-# What is Angular?
-
 > **Angular** is a component-based framework for building **reactive** and scalable Single Page Applications (*SPAs*), developed and maintained by **Google**
 
 > **Angular** is a development platform built on **TypeScript**
