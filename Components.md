@@ -34,7 +34,7 @@ export class AppComponent {
 }
 ```
 
-Instead of `templateUrl`, template can be defined in place (not in separate file) using `template` property. `styleUrls` array is optional and can be omitted.
+Instead of `templateUrl`, template can be defined in place (not in separate file) using `template` property. `styleUrls` array is optional and can be omitted, or replaces with `styles` property for defining styling inline.
 
 > **Note**: Selector names must be unique and cannot overwrite built-in HTML tags. Their name is typically starting with `app-`.
 
@@ -49,9 +49,13 @@ New components can be easily creating with the help of Angular CLI. Running the 
 
 `ng generate component <component-name>`
 
-will create all files with boilerplate code required for the component.
+or shorthand version:
 
-## Including component in module
+`ng g c <component-name>`
+
+will create all files with boilerplate code required for the component. All files can be also created manually.
+
+## Registering component in module
 
 Entire application is divided into packages, called **modules**, used for bundling individual components. In smaller project, typically the only module is initial `AppModule`. Technically, module is also an **TypeScript** class, decorated with `@NgModule`. Initial configuration may look like this:
 
@@ -82,3 +86,21 @@ There are four porperties associated with a module:
 - `bootstrap` - list of components that needs to be bootstraped when the whole module is starting,
 
 To make new component recognizable by the `AppModule` it is sufficient to add it to `declarations` array. When we generate new component using Angular CLI, this is done automatically.
+
+## Using component
+
+When component is correctly created and register in module, we can use its selector in templates. For example, we can include `app-custom-component` in `app-component` template:
+
+```html
+<app-custom-component></app-custom-component>
+```
+
+## Styling component
+
+We can add classes to the component selector using exactly the same syntax as in normal HTML:
+
+```html
+<app-custom-component class="component-class__wrapper"></app-custom-component>
+```
+
+> **Note**: Only styles declared in component's `styleUrls` property will be recognizable in the template!
