@@ -16,8 +16,10 @@ Even if compiler will throw some errors, the compilation will be completed and r
 
 Instead of compiling single **TypeScript** files one by one using above-mentioned command, it is possible to specify compiler configuration, where we will store information about files to compile and other compiler options. Running `npx tsc` command from a directory with `ts-config.json` file will compile all specified scripts according to the settings.
 
+In case of generating new Angular project with `ng new` command, **TypeScript** configuration is done automatically by CLI scripts, so in most cases there is no need to modify `ts-config.json` file.
+
 ## Worth-noting compiler options
 
-There are a plethore of options we can set within `ts-config.json` however most of them shall be managed by tools and not updated manually.
+There is a plethora of options we can set within `ts-config.json` however most of them shall be managed by tools and not updated manually.
 - `"strict"` - enabling or disabling **strict mode** that will use all strict type-checking options
-- `"target"` - target JavaScript version (used for achieving compatibility with older browsers
+- `"target"` - target JavaScript version (used for achieving compatibility with older browsers)
