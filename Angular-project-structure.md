@@ -22,6 +22,6 @@ After generating new project with `ng new` command, specified directory will be 
 ` | package.json` - list of dependencies and `npm` scripts \
 ` | package-lock.json` - list and version of all modules installed in `node_modules/` \
 ` | ts-config.json` - base TypeScript configuration \
-` | ts-config.app.json` - application-specific TypeScript configuration, compiler options \
+` | ts-config.app.json` - application-specific TypeScript configuration, compiler options
 
 Exact look of the project structure may be a bit different depending on the Angular and Angular CLI version used in the project.
