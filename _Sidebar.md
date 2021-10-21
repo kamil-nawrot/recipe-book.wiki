@@ -13,3 +13,11 @@
    - [Aliases](/kamil-nawrot/recipe-book/wiki/Type-aliases)
    - [Union types](/kamil-nawrot/recipe-book/wiki/Union-types)
    - [Function types](/kamil-nawrot/recipe-book/wiki/Function-types)
+   - [Class types](/kamil-nawrot/recipe-book/wiki/Class-types)
+   - [Interfaces](/kamil-nawrot/recipe-book/wiki/Interfaces)
+
+**3. Angular - Basic Concepts**
+   - [How Angular works?](/kamil-nawrot/recipe-book/wiki/How-Angular-works%3F)
+   - [Components](/kamil-nawrot/recipe-book/wiki/Components)
+   - [Databinding](/kamil-nawrot/recipe-book/wiki/Databinding)
+   - [Directives](/kamil-nawrot/recipe-book/wiki/Directives)
