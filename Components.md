@@ -34,9 +34,47 @@ export class AppComponent {
 }
 ```
 
-Instead of `templateUrl`, template can be defined in place (not in separate file) using `template` property. `styleUrls` array is optional and can be omitted, or replaces with `styles` property for defining styling inline.
+Instead of `templateUrl`, template can be defined in place (not in separate file) using `template` property. `styleUrls` array is optional and can be omitted, or replaced with `styles` property for defining styling inline.
 
 > **Note**: Selector names must be unique and cannot overwrite built-in HTML tags. Their name is typically starting with `app-`.
+
+### Component selector
+
+Selector used in `@Component` decorated in most cases selects just the tagname, they same way we select built-in HTML tags in CSS. But it may be other valid CSS selector. For example, if we change declaration in `@Component` to:
+
+```ts
+@Component({
+  selector: '[app-custom-component]',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+```
+
+> **Note**: `[]` syntax is CSS selector for attributes
+
+we shall be able to use our `CustomComponent` in a template like this:
+
+```html
+<div app-custom-component></div>
+```
+
+Or, if we change the `selector` to select by class:
+
+```ts
+@Component({
+  selector: '.app-custom-component',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+```
+
+we could then use our component in this way:
+
+```html
+<div class="app-custom-component"></div>
+```
+
+> ❗ **Note**: Not all selector are supported by **Angular**! You cannot select components by ID or pseudoelements (like `:after` or `:hover`)! ❗ 
 
 ## Nesting
 Unlike the root `AppComponent`, other custom components will not be included in `index.html` file directly. Instead, their selectors will be used in `App` component template, or in other parent components that will be eventually included in `App` template, which is the only one used directly in `index.html`.
