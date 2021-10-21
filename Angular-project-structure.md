@@ -1,3 +1,5 @@
+# Directory structure
+
 After generating new project with `ng new` command, specified directory will be populated with files that build up initial Angular project.
 
 ` | e2e/` - directory for end-to-end testing \
@@ -25,3 +27,18 @@ After generating new project with `ng new` command, specified directory will be 
 ` | ts-config.app.json` - application-specific TypeScript configuration, compiler options
 
 Exact look of the project structure may be a bit different depending on the Angular and Angular CLI version used in the project.
+
+# Bootstrap Support
+
+To make your project use **Bootstrap** for styling, start with installing required package:
+
+`npm install bootstrap`
+
+And then add information about **Bootstrap** stylesheet location to `angular.json` config file (`architect/build/styles` node):
+
+```json
+"styles": [
+    "src/styles.css",
+    "node_modules/bootstrap/dist/css/bootstrap.min.css"
+]
+```
