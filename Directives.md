@@ -53,3 +53,59 @@ To take into consideration the opposite result of a given condition, we must hav
 ```
 
 > **Note**: `else` block template may appear anywhere in the template, however for the sake of usability it's est to add it just after `ngIf` clause which references it.
+
+## `ngStyle`
+
+Another type of directives are **attribute directives**. Unline structural directives that impact the structure of the whole DOM, attribute directives only affect node they are defined on. They can be used in similar way as property binding.
+
+One example of such directive is `ngStyle` - used for applying dynamic styling to nodes based on some conditions:
+
+```html
+<p [ngStyle]="{ color: getColor() }"> Conditionally styled paragraph </p>
+```
+
+> ❗ **Note**: Square brackets (`[]`) are not part of the directive name. They are used to bind to directive property with `ngStyle` name. ❗ 
+
+`[ngStyle]` property accepts objects with pairs of style property names and their values. We can use camel-case notation for style properties (e.g. `backgroundColor`, `fontSize`) or names used within CSS stylesheets (`background-color`, `font-size`). **In the latter case it's important to remember to wrap property names in quotes**.
+
+`ngStyle` directive shall be used only to apply dynamic styles that may change during app runtime. Static styling shall be applied using classic CSS stylesheets.
+
+## `ngClass`
+
+Another way of styling components dynamically is `ngClass` directive. It works similarly to `ngStyle`: we also bind to the `ngClass` property of the directive using square brackets syntax and pass an object to this property. This time, key values represent CSS classes and values - conditions that must be fulfilled in order to add this class to the node.
+
+```html
+<section [ngClass]="{ 'alert-success': isDone, 'alert-fail': !isDone }">
+  {{ resultMessage }}
+</section>
+```
+
+Alert will have `alert-success` class if `isDone` flag in code has value of `true`, and `alert-fail` class otherwise. As with styles, `ngClass` shall only be used to work with dynamic classes, not for static styling.
+
+## `ngFor`
+
+Often we need to display a list of components stored in an array in the **TypeScript** code. For this, `ngFor` directive is the best candidate. It is a structural directive that is able to iterate through arrays of item and display specified component associated with every single item on the list. We can use it like this:
+
+```html
+<article id="alerts-list">
+  <app-alert *ngFor="let alert of alerts"> </app-alert>
+</article>
+```
+
+where `app-alert` is a component that displays single alert message, and `alerts` is a list of all alert components stored in **TypeScript**. When we will add a new entry to the `alerts` array, list displayed in the browser will update accordingly. This statement:
+
+`let alert of alerts`
+
+is a form of `for ... of` loop, `alert` being temporary variable representing single record from `alerts`.
+
+### Index value
+
+We can access to the index of current item processed by `ngFor` by extending the syntax a little bit:
+
+```html
+<article id="alerts-list">
+  <app-alert *ngFor="let alert of alerts; index as i"> </app-alert>
+</article>
+```
+
+If we add this `index as i` statement, we shall be able to use `i` variable anywhere within the node with `ngFor` to get access to the index of current item on the list.
