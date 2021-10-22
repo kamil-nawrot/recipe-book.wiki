@@ -76,6 +76,20 @@ we could then use our component in this way:
 
 > ❗ **Note**: Not all selector are supported by **Angular**! You cannot select components by ID or pseudoelements (like `:after` or `:hover`)! ❗ 
 
+### Component constructor
+
+Constructor is a method built-in to any component that is called once whenever given component is instantiated. Constructor is often used to initialize the component's fields with values. Syntax for construction method looks as follows:
+
+```ts
+constructor() {}
+```
+
+The is a shorthand method for creating and initializing class fields directly in the constructor:
+
+```ts
+constructor(private name: string, public age: number) {}
+```
+
 ## Nesting
 Unlike the root `AppComponent`, other custom components will not be included in `index.html` file directly. Instead, their selectors will be used in `App` component template, or in other parent components that will be eventually included in `App` template, which is the only one used directly in `index.html`.
 
