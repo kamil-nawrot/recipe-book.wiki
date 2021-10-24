@@ -257,9 +257,9 @@ Each component has its own lifecycle - from initialization to destroying. **Angu
 
 During component lifecycle, **Angular** calls these functions in the following order:
 
-   - `ngOnChanges` - first function call during initialization, also called on each change in properties decorated with `@Input()`;
    - `constructor`
-   - `ngOnInit` - called right after constructor, *only once*; 
+   - `ngOnChanges` - first function call during initialization, also called on each change in properties decorated with `@Input()`;
+   - `ngOnInit` - called after constructor, *only once*; 
    - `ngDoCheck` - called each time detection run is fired, when framework detects possible changes to component's tamplate or properties;
    - `ngAfterContentInit` - called when external content projected with `<ng-content`> was initialized;
    - `ngAfterContentChecked` - called when external content was checked by **Angular**;
