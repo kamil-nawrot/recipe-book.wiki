@@ -210,4 +210,28 @@ Then, in every other component, we must use `childElem` name to reference `eleme
 
 ## Custom events
 
-To implement communication in the opposite direction - from child component up to its parent - emitting custom events is the way to go. Again, it works similarly to using built-in events.
+To implement communication in the opposite direction - from child component up to its parent - emitting custom events is the way to go. Again, it works similarly to using built-in events. In order to bind to a custom event we must:
+
+1. Create event emitter as a property in the child component:
+```ts
+addRecord = new EventEmitter<Record>()
+```
+`EventEmitter` is a generic type, thus we shall pass the type of the data we want to send together with this event in `<>`.
+
+2. Emit event from the child component when it should be trigerred:
+```ts
+addRecord.emit(new Record(name: recordName, type: recordType))
+```
+`emit()` function fires custom event loaded with data provided as argument.
+
+3. Bind to the custom event in parent component's template, so it will be captured when emitted:
+```html
+<app-child-component (addRecord)="onRecordAdded($event)"></app-child-component>
+```
+
+4. Handle captured event inside parent component, in function provided in previous step:
+```ts
+onRecordAdded(record: Record) {
+  (...)
+}
+```
