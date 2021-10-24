@@ -39,3 +39,7 @@ let peopleList: {
   name: string,
   age: number
 }[]
+
+# Changes
+
+Complex types are not stored directly in memory. Instead, variables stores only reference to an object located elsewhere. Thus, when the value of some object property changes, the reference remains the same.
