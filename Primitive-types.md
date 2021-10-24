@@ -24,3 +24,7 @@ const isLoaded: boolean = true
 ```
 
 Now, when anyone will try to assign value of different type to these variables, it will result in a compiler error.
+
+## Changes
+
+Primitive types are stored directly in-memory, so change of their value equals the change of all entities referencing them.
