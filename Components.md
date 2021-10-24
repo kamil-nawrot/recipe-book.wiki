@@ -156,3 +156,58 @@ We can add classes to the component selector using exactly the same syntax as in
 ```
 
 > **Note**: Only styles declared in component's `styleUrls` property will be recognizable in the template!
+
+# Communication
+
+Communication between components is crucial in developing almost any application. Passing data between various blocks of the app can be implemented using the same techniques as in case of databinding but instead of binding to built-in properties of elements and capturing built-in events, we can create and use custom properties and emit own events to leverage the databinding.
+
+## Custom properties
+
+Binding to custom component's properties may be used to pass data from a parent component to its child. In the parent template, where we are rendering a child component using its selector, we can bind to this component property of choice and pass to it the data present in parent.
+
+Let's assume we have some object defined in parent component:
+
+```ts
+export class ParentComponent {
+  parentElement = { type: "student", name: "John Doe", id: 10044 }
+}
+```
+
+And child component has `element` property of the same type defined. We can then, in parent's template, bind to this property by doing:
+
+```html
+<app-child-component [element]="parentElement"></app-child-component>
+```
+
+This way, `parentElement` will be passed to child and accessible using child's `element`. **For this to work, child `element` property must be decorated with `@Input()` decorator!**
+
+```ts
+export class ChildComponent {
+  @Input()
+  element: { type: string, name: string, id: number }
+}
+```
+> ❗ **Note**: By default, all properties of the component are available only within its own scope, so `@Input()` decorator is **required** for properties we want to bind to! ❗
+
+### Aliases
+
+By default, binding to input properties of a child component uses the same name as the property within this component. If the child has property named `element`, we must write `[element]` in the parent's template to bind to it. However, this may be configured. We can pass an additional argument to `@Input` decorator, of type string, to create an alias for the property - the name that will be used to bind to it from outside the component. So if we modify `ChildComponent` to be:
+
+```ts
+export class ChildComponent {
+  @Input("childElem")
+  element: { type: string, name: string, id: number }
+}
+```
+
+Then, in every other component, we must use `childElem` name to reference `element` property:
+
+```html
+<app-child-component [childElem]="parentElement"></app-child-component>
+```
+
+> **Note**: If alias is created, original property name **cannot** be used anymore to bind to it.
+
+## Custom events
+
+To implement communication in the opposite direction - from child component up to its parent - emitting custom events is the way to go. Again, it works similarly to using built-in events.
