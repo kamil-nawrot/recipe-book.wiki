@@ -235,3 +235,16 @@ onRecordAdded(record: Record) {
   (...)
 }
 ```
+
+### Aliases
+
+Exactly as in case of custom properties, custom event can also have aliases.
+
+```ts
+export class ChildComponent {
+  @Output("childEvent")
+  addRecord = new EventEmitter<Record>()
+}
+```
+
+> **Note**: If alias is created, original event name **cannot** be used anymore to bind to it.
