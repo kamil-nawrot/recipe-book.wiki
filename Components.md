@@ -248,3 +248,35 @@ export class ChildComponent {
 ```
 
 > **Note**: If alias is created, original event name **cannot** be used anymore to bind to it.
+
+# Lifecycle
+
+Each component has its own lifecycle - from initialization to destroying. **Angular** performs the process of component initialization, updates and removing in several steps. Each of these steps has its own hook which we can use if we want to change the default behaviour on this particular step.
+
+## Order of functions
+
+During component lifecycle, **Angular** calls these functions in the following order:
+
+   - `ngOnChanges` - first function call during initialization, also called on each change in properties decorated with `@Input()`;
+   - `constructor`
+   - `ngOnInit` - called right after constructor, *only once*; 
+   - `ngDoCheck` - called each time detection run is fired, when framework detects possible changes to component's tamplate or properties;
+   - `ngAfterContentInit` - called when external content projected with `<ng-content`> was initialized;
+   - `ngAfterContentChecked` - called when external content was checked by **Angular**;
+   - `ngAfterViewInit` - called when component is rendered to the DOM;
+   - `ngAfterViewChecked` - called after checking state of the view (and child views) was finished; 
+   - `ngOnDestroy` - called just before removing the component; space for clean-up code.
+
+Each of these function can be implemented inside custom component class. It is a good practice to add information about its interface to the component's definition:
+
+```ts
+export class CustomComponent implements OnInit, OnChanges {
+  ngOnInit() {
+    (...)
+  }
+
+  ngOnChanges() {
+    (...)
+  }
+}
+```
