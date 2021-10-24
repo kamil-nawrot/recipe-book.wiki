@@ -39,6 +39,7 @@ let peopleList: {
   name: string,
   age: number
 }[]
+```
 
 # Changes
 
