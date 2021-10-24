@@ -21,3 +21,4 @@
    - [Components](/kamil-nawrot/recipe-book/wiki/Components)
    - [Databinding](/kamil-nawrot/recipe-book/wiki/Databinding)
    - [Directives](/kamil-nawrot/recipe-book/wiki/Directives)
+   - [View encapsulation](/kamil-nawrot/recipe-book/wiki/View-encapsulation)
