@@ -30,7 +30,7 @@ We can combine mechanisms of local referencing and content projection in order t
 </app-child-component>
 ```
 
-And then use it by creating property decorated with `@ContentChild()` decorator:
+And then use it by creating property decorated with `@ContentChild()` decorator inside child component class:
 
 ```ts
 @ContentChild("paragraphElement")
