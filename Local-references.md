@@ -64,3 +64,5 @@ Starting from **Angular 9**, all `@ViewChild()` properties have `static` propert
 From the practical point of view:
    - if `@ViewChild()` uses `{ static: false }`, local references can be used starting from `ngAfterViewInit()` hook,
    - if `@ViewChild()` uses `{ static: true }`, local references can be used even in `ngOnInit()`.
+
+> ❗ **Note**: Same rule applies to `@ContentChild()` decorated properties that are by default available starting from `ngAfterContentInit()` hook. Wor more detailed info, go [here](/kamil-nawrot/recipe-book/wiki/Local-references) ❗ 
