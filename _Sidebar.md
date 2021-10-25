@@ -22,3 +22,5 @@
    - [Databinding](/kamil-nawrot/recipe-book/wiki/Databinding)
    - [Directives](/kamil-nawrot/recipe-book/wiki/Directives)
    - [View encapsulation](/kamil-nawrot/recipe-book/wiki/View-encapsulation)
+   - [Local references](/kamil-nawrot/recipe-book/wiki/Local=references)
+   - [Content projection](/kamil-nawrot/recipe-book/wiki/Content-projection)
