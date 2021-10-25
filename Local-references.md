@@ -55,4 +55,12 @@ const value = nameInputElement.nativeElement.value
 
 Not only local references can be passed to `@ViewChild()` - it accepts also names of other components or directives. In case of passing component name, the property will store `ElementRef` to the component element.
 
-> ❗ **Note**: Template elements obtained in code via local references should not be modified in **TypeScript**! ❗ 
+> ❗ **Note**: Template elements obtained in code via local references should not be modified in **TypeScript**! ❗
+
+## Using references in lifecycle hooks
+
+Starting from **Angular 9**, all `@ViewChild()` properties have `static` property set to `false` by default. This means that the query results will be dynamically resolved after change detection run. This is required especially when component structure is based on some conditions (declared f.e. in structural directives like `ngIf` or `ngFor`). If `{ static: true }` will be set, queries will be static and only static results will be visible.
+
+From the practical point of view:
+   - if `@ViewChild()` uses `{ static: false }`, local references can be used starting from `ngAfterViewInit()` hook,
+   - if `@ViewChild()` uses `{ static: true }`, local references can be used even in `ngOnInit()`.
