@@ -261,10 +261,10 @@ During component lifecycle, **Angular** calls these functions in the following o
    - `ngOnChanges` - first function call during initialization, also called on each change in properties decorated with `@Input()`;
    - `ngOnInit` - called after constructor, *only once*; 
    - `ngDoCheck` - called each time detection run is fired, when framework detects possible changes to component's tamplate or properties;
-   - `ngAfterContentInit` - called when external content projected with `<ng-content`> was initialized;
-   - `ngAfterContentChecked` - called when external content was checked by **Angular**;
-   - `ngAfterViewInit` - called when component is rendered to the DOM;
-   - `ngAfterViewChecked` - called after checking state of the view (and child views) was finished; 
+   - `ngAfterContentInit` - called **once** when external content projected with `<ng-content`> was initialized;
+   - `ngAfterContentChecked` - called when external content was checked by **Angular**; called after each change detection cycle;
+   - `ngAfterViewInit` - called **once** when component is rendered to the DOM;
+   - `ngAfterViewChecked` - called after checking state of the view (and child views) was finished after every `ngAfterContentChecked` on each change detection run; 
    - `ngOnDestroy` - called just before removing the component; space for clean-up code.
 
 Each of these function can be implemented inside custom component class. It is a good practice to add information about its interface to the component's definition:
@@ -280,3 +280,21 @@ export class CustomComponent implements OnInit, OnChanges {
   }
 }
 ```
+
+## `ngOnChanges()`
+
+This hook is trigerred each time bound input properties change. These are properties marked as inputs with `@Input()` decorator. `ngOnChanges` is the only lifecycle function accepting argument:
+
+```ts
+ngOnChanges(changes: SimpleChanges) {
+  console.log(changes)
+}
+```
+
+Parameter of type `SimpleChanges` stores list of previous and updated states of input properties that changed. Each item on that list has the type of `SimpleChange` that represent single input property. It consists of three properties:
+
+- `previousValue: any` - value of the property before the change,
+- `currentValue: any` - updated, new value of the property,
+- `firstChange: boolean` - flag for informing if this is first change of this property (`previousValue` is `undefined` then).
+
+We can use `isFirstChange()` method to check the value of `firstChange` flag.
