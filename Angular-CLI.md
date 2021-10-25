@@ -8,7 +8,7 @@
 
 **Angular CLI** can be installed using package manager like `yarn` or `npm`:
 
-`$ yarn add @angular/cli`
+`$ yarn add @angular/cli` \
 `$ npm install -g @angular/cli`
 
 > **Note**: Angular CLI requires Node.js in order to run!
@@ -31,7 +31,7 @@ Now tool will ask several question regarding the project's specifications and re
 
 After answering these questions, CLI should start generating new project. After it's completed, we need to move to the projects directory and run it:
 
-`$ cd [PROJECT_NAME]`
+`$ cd [PROJECT_NAME]` \
 `$ ng serve`
 
 When the process finish, newly built site shall be available under `http://localhost:4200`. That's the best and most common way of generating Angular projects.
