@@ -123,6 +123,13 @@ If we add this `index as i` statement, we shall be able to use `i` variable anyw
 
 Custom directives can be created just like components, but using `@Directive()` decorator. Just like component, each directive must be included in `declarations` array in appropriate module to be accesible. 
 
+## Creating new directive
+
+New directive file can be created manually by adding new file `<directive-name>.directive.ts`. Directives do not have their tample, so HTML and CSS parts files are not used. Alternatively, directive can be generated using CLI commands:
+
+`ng generate directive <directive-name>` \
+`ng g d <directive-name`
+
 ## Attribute directives
 
 In case of **attribute directives**, `selector` most often will have the form of attribute (`[]` syntax). Directive can gain access to the element on which it is defined by using property of type `ElementRef` defined in the constructor.
@@ -140,9 +147,25 @@ export class Highlight implements OnInit {
 }
 ```
 
-Then, modifications of referenced HTML element can be performed inside `ngOnInit()` hook. **However, it is not recommended solution!**.
-
-
 > **Note**: Custom directives names often start with `app` and use camelCase notation.
 
-To use declared directive
+Then, modifications of referenced HTML element can be performed inside `ngOnInit()` hook. **However, it is not recommended solution!**. 
+
+### Renderer
+
+Better approach is to use `Renderer`. It provides wrapper for operations on HTML elements accessed with local references.
+
+```ts
+@Directive({
+  selector: '[appHighlight]'
+})
+export class Highlight implements OnInit {
+  constructor(private elementToHighlight: ElementRef, private renderer: Renderer2) {}
+
+  ngOnInit() {
+    this.renderer.setStyle(this.elementToHighlight.nativeElement, "background-color", "yellow")
+  }
+}
+```
+
+Of course, `Renderer` supports much more operation than just setting styling. It can be used to modify DOM structure by adding, removing or modifying child nodes, setting attributes, classes and styles, and even starting event listener on a given element. List of all `Renderer`'s method can be found i [official documentation](https://angular.io/api/core/Renderer2).
