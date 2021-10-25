@@ -119,6 +119,21 @@ We can access to the index of current item processed by `ngFor` by extending the
 
 If we add this `index as i` statement, we shall be able to use `i` variable anywhere within the node with `ngFor` to get access to the index of current item on the list.
 
+## `ngSwitch`
+
+Sometimes condition on which what shall be displayed to the end user cannot be reduced to binary problem. When number of possible cases is bigger, we shall use `ngSwitch` structural directive. It works like a normal switch in JavaScript or any other language: select one of possible cases based on some declared value.
+
+```html
+<section [ngSwitch]="value">
+  <p *ngSwitchCase="first"> First case </p>
+  <p *ngSwitchCase="second"> Second case </p>
+  <p *ngSwitchCase="third"> Third case </p>
+  <p *ngSwitchDefault"> Default case </p>
+</section>
+```
+
+With `ngSwitch` we can displayed one of paragraphs based on the current value of `value` property in component class. Only one of all defined cases will be displayed eventually.
+
 # Custom directives
 
 Custom directives can be created just like components, but using `@Directive()` decorator. Just like component, each directive must be included in `declarations` array in appropriate module to be accesible. 
@@ -187,6 +202,33 @@ It is transformed by the framework to look like this:
   <ng-template [ngIf]="isVisible"> Conditionally visible paragraph </ng-template>
 </p>
 ```
+
+Structural directive creation process is the same as for any other directive, but we can use two additional properties: `templateRef` and `viewContainerRef`. They can be initialized within the constructor. Let's try to create custom structural directive `Unless` that will be the opposite of `ngIf` - it will display inner content if the condition passed to it will evaluate to `false`.
+
+```ts
+@Directive({
+  selector: "[appUnless]"
+})
+export class UnlessDirective {
+  constructor(private templateRef: TemplateRef<any>, private viewContainerRef: ViewContainerRef) {}
+}
+```
+
+`templateRef` gives us access to underlying `<ng-template>` contents, and `viewContainerRef` is for accessing the view container, where template should be injected. We can now add bound input property that will be also a **setter** (so each time its value changes, this function will run):
+
+```ts
+@Input("appUnless") set unless(condition: boolean) {
+  if(!condition) 
+    this.viewContainerRef.createEmbeddedView(this.templateRef)
+  else 
+    this.viewContainerRef.clear()
+}
+```
+
+This way, with each change of the `condition` value, directive will either:
+
+   - inject `<ng-template>` to the view container using `createEmbeddedView()` function with `templateRef` argument - content will be displayed,
+   - clear view container using `clear()` function - content will not be displayed at all.
 
 ## Binding to host element
 
