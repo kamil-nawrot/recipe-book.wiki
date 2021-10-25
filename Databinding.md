@@ -64,6 +64,20 @@ With such settings, value of `disabled` property will be derived from the value 
 
 > **Note**: Any single-line expression that could be eventually evaluated to the value valid for a given property can be written inside these quotation marks.
 
+### String properties
+
+There is a special case in which we can use shorthand syntax for binding to a property. It concerns only properties of type `string`, when we pass a string value directly from the template. Instead of writing:
+
+```html
+<p [textProperty]="'Text'"> </p>
+```
+
+we can simple do it like this:
+
+```html
+<p textProperty="Text"> </p>
+```
+
 ## Event binding
 
 When we consider communication in the opposite direction: when HTML template propagates information to underlying **TypeScript** component, we can use **event binding**. Syntax is similar to property binding, but this time we shall use parentheses instead of square brackets.
