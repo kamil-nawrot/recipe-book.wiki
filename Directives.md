@@ -169,3 +169,39 @@ export class Highlight implements OnInit {
 ```
 
 Of course, `Renderer` supports much more operation than just setting styling. It can be used to modify DOM structure by adding, removing or modifying child nodes, setting attributes, classes and styles, and even starting event listener on a given element. List of all `Renderer`'s method can be found i [official documentation](https://angular.io/api/core/Renderer2).
+
+## `@HostListener()`
+
+Example presented above is in fact a static change of the component attributes done by directive. The same result could be achieved using much simpler methods like just writing appropriate styles within CSS sheet. More reasonable usecase is when we want to dynamically modify the element's attribute as a response to events emitted from that element. For this purpose, we can use `@HostListener` decorator to create function property that will listen to events emmited by host element and react to them. If we move `setStyle()` to those functions:
+
+```ts
+@Directive({
+  selector: '[appHighlight]'
+})
+export class Highlight {
+  constructor(private elementToHighlight: ElementRef, private renderer: Renderer2) {}
+  
+  @HostListener("mouseenter") onMouseIn() { this.renderer.setStyle(this.elementToHighlight.nativeElement, "background-color": "yellow" }
+  @HostListener("mouseleave") onMouseOut() { this.renderer.setStyle(this.elementToHighlight.nativeElement, "background-color": "inherit" }
+}
+```
+
+we will achieving dynamic highlighting of currently hovered elements. When mouse enter an element (`mouseenter` built-in JS event), its background color is changed by `setStyle()`. When cursor leaves area of that element, `mouseleave` event is fired in the host, that are then captured by `@HostListener` and color change is reverted to initial state.
+
+## `@HostBinding()`
+
+In a similar fashion as binding to host events, we can bind to host element properties. For this, `@HostBinding()` decorator should be leveraged. We can refactor `Highlight` directive to use property binding instead of using `Renderer`'s function:
+
+```ts
+@Directive({
+  selector: '[appHighlight]'
+})
+export class Highlight {
+  @HostBinding("style.backgroundColor") backgroundColor: string
+  
+  @HostListener("mouseenter") onMouseIn() { this.backgroundColor = "yellow" }
+  @HostListener("mouseleave") onMouseOut() { this.backgroundColor = "inherit" }
+}
+```
+
+If directive should only impact elements properties, it looks like using `@HostBinding()` is a bit cleanar solution that `Renderer`. However, both approaches are equally valid and good.
