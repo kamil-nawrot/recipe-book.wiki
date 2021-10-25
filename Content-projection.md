@@ -18,3 +18,23 @@ it will be projected and displayed in child **if we add `<ng-content>` to child'
 ```
 
 `<ng-content>` tag will be replaced with content passed between `<app-child-component>` tags in parent's template.
+
+# Referencing projected content
+
+We can combine mechanisms of local referencing and content projection in order to get access to projected DOM nodes from within the **TypeScript** code. We can add reference name inside parent's template:
+
+```html
+<app-child-component *ngFor="let child of children">
+  <h1> {{ child.name }} </h1>
+  <p #paragraphElement> {{ child.content }} </p>
+</app-child-component>
+```
+
+And then use it by creating property decorated with `@ContentChild()` decorator:
+
+```ts
+@ContentChild("paragraphElement")
+paragraphElement: ElementRef
+```
+
+Usage is the same as in case of `@ViewChild()` properties, but it is important to remember that by default, value of the content is accesible only after `ngAfterViewInit()` lifecycle hook. Way to change this is to set `{ static: true }` property in decorator declaration.
