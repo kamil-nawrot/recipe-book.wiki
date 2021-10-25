@@ -170,6 +170,24 @@ export class Highlight implements OnInit {
 
 Of course, `Renderer` supports much more operation than just setting styling. It can be used to modify DOM structure by adding, removing or modifying child nodes, setting attributes, classes and styles, and even starting event listener on a given element. List of all `Renderer`'s method can be found i [official documentation](https://angular.io/api/core/Renderer2).
 
+## Structural directives
+
+Unlike **attribute directives**, **structural directives** have real impact on the structure of the DOM being rendered. Their usage in the template differs from **attribute directives** by the asterisk (`*`) symbol. However, in fact it is only a *syntactic sugar*, intended to help developers to write more concise, readable code. It is not a mechanism of **Angular** itself. 
+
+Under the hood, directives annotated with `*` are transformed to something that uses actual **Angular** features, like property binding. So, if we write `ngIf` directive like this:
+
+```html
+<p *ngIf="isVisible"> Conditionally visible paragraph </p>
+```
+
+It is transformed by the framework to look like this:
+
+```html
+<p>
+  <ng-template [ngIf]="isVisible"> Conditionally visible paragraph </ng-template>
+</p>
+```
+
 ## Binding to host element
 
 ### `@HostListener()`
@@ -231,5 +249,27 @@ And then bind to it from the element tag in the template on which the directive 
 <p appHighlight [color]="'lightblue'"> Paragraph using directive for highlighting </p>
 ```
 
-> **Note**: If type of custom property is a string, we need to pass it as a string inside double quotation marks (second pair of quotes required)!
+> **Note**: If type of custom property is a string, we need to pass it as a string inside double quotation marks (second pair of quotes required) or make use of [shorthand syntax](/kamil-nawrot/recipe-book/wiki/Databinding#string-properties)!
 
+To make syntax more concise and readable, especially in case when directive has only one main input property, we can alias it to match the name of the directive like so:
+
+```ts
+@Directive({
+  selector: '[appHighlight]'
+})
+export class Highlight {
+  @Input("appHighlight") color: string = "inherit"
+}
+```
+
+In this configuration, we should be able to pass value to this property and declare the directive in one expression:
+
+```html
+<p [appHighlight]="'lightblue'"> Paragraph using directive for highlighting </p>
+```
+
+or with shorthand syntax:
+
+```html
+<p appHighlight="lightblue"> Paragraph using directive for highlighting </p>
+```
