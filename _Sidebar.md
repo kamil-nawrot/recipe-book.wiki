@@ -19,6 +19,11 @@
 **3. Angular - Basic Concepts**
    - [How Angular works?](/kamil-nawrot/recipe-book/wiki/How-Angular-works%3F)
    - [Components](/kamil-nawrot/recipe-book/wiki/Components)
+      - [Definition](/kamil-nawrot/recipe-book/wiki/Components#definition)
+      - [Structure](/kamil-nawrot/recipe-book/wiki/Components#structure)
+      - [Usage](/kamil-nawrot/recipe-book/wiki/Components#usage)
+      - [Communication](/kamil-nawrot/recipe-book/wiki/Components#communication)
+      - [Lifecycle](/kamil-nawrot/recipe-book/wiki/Components#lifecycle)
    - [Databinding](/kamil-nawrot/recipe-book/wiki/Databinding)
    - [Directives](/kamil-nawrot/recipe-book/wiki/Directives)
    - [View encapsulation](/kamil-nawrot/recipe-book/wiki/View-encapsulation)
