@@ -5,7 +5,7 @@
 We can create directive using `@Directive` decorator:
 
 ```ts
-@Decorator({
+@Directive({
   selector: '[customDirective]'
 })
 export class CustomDirective {
@@ -18,6 +18,15 @@ and laverage it in the template:
 ```html
 <div customDirective> Content </div>
 ```
+
+## Types of directives
+
+There are two main types of directives:
+
+   - attribute directives - directives that affect only properties of the element on which the are used; syntax looks just like syntax for attributes,
+   - structural directives - directives that modify DOM structure; their name must be prepended with `*`.
+
+> ❗  **Note**: Only one structural directive may be appliad to single element! ❗ 
 
 # Built-in directives
 
@@ -109,3 +118,31 @@ We can access to the index of current item processed by `ngFor` by extending the
 ```
 
 If we add this `index as i` statement, we shall be able to use `i` variable anywhere within the node with `ngFor` to get access to the index of current item on the list.
+
+# Custom directives
+
+Custom directives can be created just like components, but using `@Directive()` decorator. Just like component, each directive must be included in `declarations` array in appropriate module to be accesible. 
+
+## Attribute directives
+
+In case of **attribute directives**, `selector` most often will have the form of attribute (`[]` syntax). Directive can gain access to the element on which it is defined by using property of type `ElementRef` defined in the constructor.
+
+```ts
+@Directive({
+  selector: '[appHighlight]'
+})
+export class Highlight implements OnInit {
+  constructor(private elementToHighlight: ElementRef) {}
+
+  ngOnInit() {
+    this.elementToHighlight.nativeElement.backgroundColor = "yellow"
+  }
+}
+```
+
+Then, modifications of referenced HTML element can be performed inside `ngOnInit()` hook. **However, it is not recommended solution!**.
+
+
+> **Note**: Custom directives names often start with `app` and use camelCase notation.
+
+To use declared directive
