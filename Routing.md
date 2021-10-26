@@ -138,7 +138,7 @@ Here, we added additional route `users/:userId` which will be the URl of the com
 
 ### Accessing parameters from the component
 
-We can get access to the parameter passed in the route URL (this would be value `test` in the above example) by utilizing `ActivatedRoute` injected in the constructor.
+We can get access to parameters passed in the route URL (this would be value `test` in the above example) by utilizing `ActivatedRoute` injected in the constructor.
 
 ```ts
 export class UserComponent {
@@ -152,3 +152,24 @@ export class UserComponent {
   }
 }
 ``` 
+
+Using this syntax, we will retrieve parameters from the snapshot of the current route. This value will be static within the component. If the route will be changed to contain different parameters within the same component, the navigation will not update parameter value. By default **Angular*8 wil not reinstantiate the same component when only route parameters were updated, so such changes won't be reflected in the component.
+
+To change this, we need to constantly monitor values of params by subscribing to an Observable:
+
+```ts
+export class UserComponent {
+
+  id = 0
+  
+  constructor(private currentRoute: ActivatedRoute)
+  
+  ngOnInit() {
+    this.currentRoute.params.subscribe((updatedParams: Params) => {
+      this.id = updatedParams["userId"]
+    })
+  }
+}
+```
+
+If the component is not ment to be reloaded from within, subscribing will give the exact same result as using static snaphot. However in every other cases, it must be implemented to capture changes in the route parameters.
