@@ -29,3 +29,4 @@
    - [View encapsulation](/kamil-nawrot/recipe-book/wiki/View-encapsulation)
    - [Local references](/kamil-nawrot/recipe-book/wiki/Local-references)
    - [Content projection](/kamil-nawrot/recipe-book/wiki/Content-projection)
+   - [Routing](/kamil-nawrot/recipe-book/wiki/Routing)
