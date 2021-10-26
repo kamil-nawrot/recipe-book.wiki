@@ -1,0 +1,154 @@
+# Definition
+
+In a single page applications, which are created with **Angular**, changing views that end uses sees is realized via hiding portions of content and displaying others dynamically. Even with multiple views, application still has only one `index.html` page that is modified by JavaScript code under the hood.
+
+Mechanism that allows us to create separate views and switch between them easily is **routing**. Angular is shipped with its own `Router` utility, that interprets changes in the page URL as a request for changing current view.
+
+> **Note**: Even though SPA can have multiple URLs it is still a single page, so no additional page fetchings and reloads are happening.
+
+# Usage
+
+## Creating routes
+
+**Angular** neds to know what paths should exist in the application, and which component should be served when certain page is entered. We can declare possible routes in the `AppModule` by creating an array of objects storing paths and respestive components  that hsould available under that paths:
+
+```ts
+const appRoutes = [
+  { path: "", component: HomepageComponent,
+  { path: "users", component: UsersComponent,
+  { path: "settings", component: SettingsComponent
+]
+```
+
+> ❗ **Note**: String for declaring paths **should not start from `/` character**! ❗ 
+
+And afterwards, we need to register these routes in `AppModule`'s `imports` array using `RouterModule` from `@angular/router`:
+
+```ts
+@NgModule({
+  declarations: [HomepageComponent, UsersComponent, SettingsComponent],
+  imports: [RouterModule.forRoot(appRoutes)],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+
+## Marking place for injecting components
+
+Components defined as content for different paths must know in which place they shall be placed. For this, we need to use `<router-outlet>` built-in directive. We can add it to our template, and it will be changed to component suitable for the current URL by **Angular**.
+
+```html
+<main class="container">
+  <router-outlet></router-outlet>
+</main>
+```
+
+In this example, if we enter `http://localhost:4200/" in place of `<router-outlet>` tag, `HomepageComponent` will be loaded. If we go to `http://localhost:4200/settings` - we wil see `SettingsComponent` inside the container.
+
+## Navigating between routes using links
+
+If we will try to switch between routes using standard `<a>` elements with `href` properties set to the route value, we will notice that this approach works, but with every change, the whole application is being reloaded. This is not the best behaviour, as we are loosing application state with each view switch. It is much better idea to use **Angular** built-in directive for handling routing links:
+
+```html
+<ul class="navigation">
+  <li> <a routerLink="/"> Home </a> </li>
+  <li> <a routerLink="/users"> Users </a> </li>
+  <li> <a routerLink="/settings"> Settings </a> </li>
+</ul>
+```
+
+This way we will get the same behaviour but without application reloading.
+
+> ❗ **Note**: Path specified for `routerLink` directive should contain leading `/` character in order to be **absolute** path! ❗ 
+
+### Absolute vs relative paths
+
+The difference between using path name with or without leading backslash (`/`) in `routerLink` is that in the former case, we are using **absolute path** - referring to the whole slug after the domain name, and it the latter - **relative path** that is part of the slug appended at the end of current path. 
+
+So, let's assume our current URL is for example: `http://localhost:4200/users/user/17` and we use a `routerLink` from that place:
+
+   - if `routerLink` has **absolute path**: `"/settings"` we will be redirected to `http://localhost:4200/settings`;
+   - if `routerLink` has **relative path**: `"settings"` we will be redirected to `http://localhost:4200/users/user/17/settings`.
+
+### Styling active links
+
+Often we want to indicate which `routerLink` is currently active by changing its appearance. For this purpose we can use `routerLinkActive` property that we can declare on link element or its wrapper. As an argument, we need to send name of the class which will be added to this element when it becomes active.
+
+```html
+<ul class="navigation">
+  <li routerLinkActive="active"> <a routerLink="/"> Home </a> </li>
+  <li routerLinkActive="active"> <a routerLink="/users"> Users </a> </li>
+  <li routerLinkActive="active"> <a routerLink="/settings"> Settings </a> </li>
+</ul>
+```
+
+This will add the `active` class to the `<li>` element when URL will match the route provided in `routerLink`. However, in case of base `"/"` route, the class will be added every time, because this part is present in any other route. To fix this, we can use `routerLinkActiveOptions` to activate this class only when current URL **exactly** matches the route of the link:
+
+```html
+<li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"> <a routerLink="/"> Home </a> </li>
+```
+
+## Navigating between routes programmatically
+
+Sometimes we want to trigger switching between views from the **TypeScript** code, for example when we want to navigate to new page after fetching data from the Internet or only after performing time-consuming calculations. We can do this by injecting `Router` into the component and using its function `navigate()`.
+
+```ts
+export class CustomComponent {
+  
+  constructor(private router: Router)
+  
+  onChangeRoute() {
+    this.router.navigate(["/settings"])
+  }
+}
+```
+
+In this case, no matter whether we specify absolute or relative path - `navigate()` will redirect us to the provided URL relatively to base `/` URL a not to the current view from which it is fired. However, we can change this, by adding configuration to the function call. We can access the information about current route by injecting `ActivatedRoute` in the constructor.
+
+```ts
+export class CustomComponent {
+  
+  constructor(private router: Router, private currentRoute: ActivatedRoute)
+  
+  onChangeRoute() {
+    this.router.navigate(["settings"], { relativeTo: this.currentRoute })
+  }
+}
+```
+
+## Parameters
+
+Not all routes can be typed statically into the `appRoutes` array before the application start. It's often necessary to create dynamic routes which will give access to elements of dynamic arrays, for example. For this we can use **route parameters**.
+
+### Passing parameters to routes
+
+We can declare that part of the route is in fact a dynamic parameter by using semicolon (`:`) syntax in the `appRoutes`:
+
+```ts
+const appRoutes = [
+  { path: "", component: HomepageComponent,
+  { path: "users", component: UsersComponent,
+  { path: "users/:userId", component: UserComponent,
+  { path: "settings", component: SettingsComponent
+]
+```
+
+Here, we added additional route `users/:userId` which will be the URl of the component storing data about single user from the users list visible in `UsersComponent`. In this path, `:userId` is in fact a parameter which for now can be anything. If we, for instance, enter URL: `http://localhost:4200/users/test` we will see `UserComponent` on the screen.
+
+### Accessing parameters from the component
+
+We can get access to the parameter passed in the route URL (this would be value `test` in the above example) by utilizing `ActivatedRoute` injected in the constructor.
+
+```ts
+export class UserComponent {
+
+  id = 0
+  
+  constructor(private currentRoute: ActivatedRoute)
+  
+  ngOnInit() {
+    this.id = this.currentRoute.snapshot.params["userId"]
+  }
+}
+``` 
