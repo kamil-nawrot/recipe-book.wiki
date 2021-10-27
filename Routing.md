@@ -155,21 +155,28 @@ export class UserComponent {
 
 Using this syntax, we will retrieve parameters from the snapshot of the current route. This value will be static within the component. If the route will be changed to contain different parameters within the same component, the navigation will not update parameter value. By default **Angular*8 wil not reinstantiate the same component when only route parameters were updated, so such changes won't be reflected in the component.
 
-To change this, we need to constantly monitor values of params by subscribing to an Observable:
+To change this, we need to constantly monitor values of params by subscribing to an Observable that we can store as a property of type `Subscription` from `rxjs` library:
 
 ```ts
-export class UserComponent {
+export class UserComponent implements OnInit, OnDestroy {
 
   id = 0
+  paramsSubscription: Subscription
   
   constructor(private currentRoute: ActivatedRoute)
   
   ngOnInit() {
-    this.currentRoute.params.subscribe((updatedParams: Params) => {
+    this.paramsSubscription = this.currentRoute.params.subscribe((updatedParams: Params) => {
       this.id = updatedParams["userId"]
     })
   }
+  
+  ngOnDestroy() {
+    this.paramsSubscription.unsubscribe()
+  }
 }
 ```
+
+> **Note**: Unsubscribing from an observable in this case is not a must, because **Angular** takes care about this action when component is being destroyed.
 
 If the component is not ment to be reloaded from within, subscribing will give the exact same result as using static snaphot. However in every other cases, it must be implemented to capture changes in the route parameters.
