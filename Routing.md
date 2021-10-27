@@ -180,3 +180,59 @@ export class UserComponent implements OnInit, OnDestroy {
 > **Note**: Unsubscribing from an observable in this case is not a must, because **Angular** takes care about this action when component is being destroyed.
 
 If the component is not ment to be reloaded from within, subscribing will give the exact same result as using static snaphot. However in every other cases, it must be implemented to capture changes in the route parameters.
+
+## Query parameters
+
+Another way of passing data using routing mechanism is to utilize **query params**. These are key value pairs stored directly in the URL. Syntax for passing query params looks like this:
+
+`http://localhost:4200/users` **`?name=John&mode=edit&administrator=true`**
+
+Part after the questionmark (`?`) stores all query parameters pairs, each pair separated with an ampersand (`&`). Additionaly, we can append a **fragment** name to the URL. **Fragment** is a part of the page that we are targeting encoded into URL. It typically reffers to the ID of specific HTML tag.
+
+`http://localhost:4200/users` `?name=John&mode=edit&administrator=true` **`#details`**
+
+### Passing query params and fragments
+
+We can pass required query parameters or fragments in the URL both from the `routerLink` directive and from component class. To include query params in the route created with `routerLink` in the template we must bind to additional property of the directive like so:
+
+```html
+<li> <a [routerLink]="['/users', 3]" [queryParams]="{ name: 'John', mode: 'edit', administrator: true }" [fragment]="details"> Users </a> </li>
+```
+
+To do the same thing from the **TypeScript** code:
+
+```ts
+export class CustomComponent {
+  
+  constructor(private router: Router, private currentRoute: ActivatedRoute)
+  
+  onChangeRoute() {
+    this.router.navigate(["settings"], { queryParams: { name: 'John', mode: 'edit', administrator: true }, fragment: 'details' })
+  }
+}
+```
+
+### Accessing query params and fragments from the component
+
+Approach for retrieving passed params and fragments is the same as in case of route parameters: we can either use static snaphot to get their values at the time of component initialization, or subscribe to observables to monitor changes:
+
+```ts
+export class UserComponent implements OnInit, OnDestroy {
+
+  id = 0
+  queryParamsSubscription: Subscription
+  fragmentSubscription: Subscription
+
+  constructor(private currentRoute: ActivatedRoute)
+  
+  ngOnInit() {
+    console.log(this.currentRoute.snapshot.queryParams)
+    console.log(this.currentRoute.snaphot.fragment)
+    this.queryParamsSubscription = this.currentRoute.queryParams.subscribe()
+  }
+  
+  ngOnDestroy() {
+    this.paramsSubscription.unsubscribe()
+  }
+}
+```
