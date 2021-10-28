@@ -255,3 +255,58 @@ export class UserComponent implements OnInit, OnDestroy {
   }
 }
 ```
+
+## Handling query params during rerouting
+
+By default, if we navigate from a route with query params to another path, all parameters will be dropped. To prevent this, we can include addiotional property in the call to the `navigate()` function:
+
+```ts
+this.router.navigate(["add"], { relativeTo: this.currentRoute, queryParamsHandling: "preserve" })
+``` 
+
+# Nesting
+
+Paths are very often multilevel structures. Our application can have main navigation and each subpage can have its own menu, where components may have additional options available under their own routes. In such (common) case, writing every possible route in the full form in `appRoutes` may lead to many typos and reduce readability of the code significantly. Thus, we can nest routes inside others to simply append additional part of the URL to the parent path. So, instead of declaring routes like this:
+
+```ts
+const appRoutes = [
+  { path: "", component: HomepageComponent },
+  { path: "users", component: UsersComponent },
+  { path: "users/:userId", component: UserComponent },
+  { path: "users/:userId/settings", component: UserSettingsComponent },
+  { path: "users/add", component: AddUserComponent },
+  { path: "users/:userId/edit", component: EditUserComponent }
+  { path: "settings", component: SettingsComponent },
+]
+```
+
+We can nest all path starting with `/users` in parent route:
+
+```ts
+const appRoutes = [
+  { path: "", component: HomepageComponent },
+  { path: "users", component: UsersComponent },
+  { path: "users/:userId", component: UserComponent, children: [
+      { path: ":userId/settings", component: UserSettingsComponent },
+      { path: "add", component: AddUserComponent },
+      { path: ":userId/edit", component: EditUserComponent }  
+    ]
+  },
+  { path: "settings", component: SettingsComponent },
+]
+```
+
+However, nesting is not used only to make code look better. With nested (child) routes, we are able to load nested component inside their parent, and not on the top `AppComponent` level. Therefore, such structure will require defining another `<router-outlet>` for all routes nested in `UsersComponent` to mark the place, where inside this component they should load.
+
+# Redirects
+
+Redirection is an action of automatic navigation to a specified URL if the path that should redirect was entered.
+
+```ts
+const appRoutes = [
+  { path: "not-found", component: PageNotFoundComponent },
+  { path: "**", redirectTo: "/not-found" }
+]
+```
+
+> ❗ **Note**: Path using `**` wildcard must be defined as last in the `appRoutes` array, as routes are parsed from the top! ❗ 
