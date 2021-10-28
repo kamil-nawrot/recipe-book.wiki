@@ -60,6 +60,15 @@ If we will try to switch between routes using standard `<a>` elements with `href
 
 This way we will get the same behaviour but without application reloading.
 
+Alternatively, instead of passing path string to `routerLink`, we can bind to `routerLink` property and pass an array of path parts. Thus, both links declared below should redirect user to the exact same page:
+
+```html
+<li> <a routerLink="/users/john/settings"> Settings </a> </li>
+<li> <a [routerLink]="['/users', 'john', 'settings']"> Settings </a> </li>
+```
+
+Latter approach comes handy when dealing with complex paths that use dynamic values.
+
 > ❗ **Note**: Path specified for `routerLink` directive should contain leading `/` character in order to be **absolute** path! ❗ 
 
 ### Absolute vs relative paths
@@ -222,13 +231,21 @@ export class UserComponent implements OnInit, OnDestroy {
   id = 0
   queryParamsSubscription: Subscription
   fragmentSubscription: Subscription
+  
+  queryParams: Params
+  fragment: string
 
   constructor(private currentRoute: ActivatedRoute)
   
   ngOnInit() {
     console.log(this.currentRoute.snapshot.queryParams)
     console.log(this.currentRoute.snaphot.fragment)
-    this.queryParamsSubscription = this.currentRoute.queryParams.subscribe()
+    this.queryParamsSubscription = this.currentRoute.queryParams.subscribe(updatedQueryParams: Params) => {
+      this.queryParams = updatedQueryParams
+    })
+    this.fragmentSubscription = this.currentRoute.fragment.subscribe(updatedFragment: string) => {
+      this.fragment = updatedFragment
+    })
   }
   
   ngOnDestroy() {
