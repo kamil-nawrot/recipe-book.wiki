@@ -6,9 +6,7 @@ Mechanism that allows us to create separate views and switch between them easily
 
 > **Note**: Even though SPA can have multiple URLs it is still a single page, so no additional page fetchings and reloads are happening.
 
-# Usage
-
-## Creating routes
+# Setting up routes
 
 **Angular** neds to know what paths should exist in the application, and which component should be served when certain page is entered. We can declare possible routes in the `AppModule` by creating an array of objects storing paths and respestive components  that hsould available under that paths:
 
@@ -45,6 +43,8 @@ Components defined as content for different paths must know in which place they 
 ```
 
 In this example, if we enter `http://localhost:4200/` in place of `<router-outlet>` tag, `HomepageComponent` will be loaded. If we go to `http://localhost:4200/settings` - we wil see `SettingsComponent` inside the container.
+
+# Navigation
 
 ## Navigating between routes using links
 
@@ -126,7 +126,9 @@ export class CustomComponent {
 }
 ```
 
-## Parameters
+# Parameters
+
+## Path parameters
 
 Not all routes can be typed statically into the `appRoutes` array before the application start. It's often necessary to create dynamic routes which will give access to elements of dynamic arrays, for example. For this we can use **route parameters**.
 
