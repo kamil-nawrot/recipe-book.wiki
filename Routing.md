@@ -44,7 +44,7 @@ Components defined as content for different paths must know in which place they 
 </main>
 ```
 
-In this example, if we enter `http://localhost:4200/" in place of `<router-outlet>` tag, `HomepageComponent` will be loaded. If we go to `http://localhost:4200/settings` - we wil see `SettingsComponent` inside the container.
+In this example, if we enter `http://localhost:4200/` in place of `<router-outlet>` tag, `HomepageComponent` will be loaded. If we go to `http://localhost:4200/settings` - we wil see `SettingsComponent` inside the container.
 
 ## Navigating between routes using links
 
