@@ -32,6 +32,20 @@ And afterwards, we need to register these routes in `AppModule`'s `imports` arra
 export class AppModule { }
 ```
 
+## Outsourcing routing configuration
+
+For leaner code structure and readability, we can move all configuration of routing to a separate module, typically stored in `src/app-routing.module.ts`. To make this work, we need to declare new module with `appRoutes`, export `RouterModule` from it and import the whole new module in `AppModule` (by adding `AppRoutingModule` to `imports` array):
+
+```ts
+@NgModule({
+  imports: [
+    RouterModule.forRoot(appRoutes)
+  ],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+```
+
 ## Marking place for injecting components
 
 Components defined as content for different paths must know in which place they shall be placed. For this, we need to use `<router-outlet>` built-in directive. We can add it to our template, and it will be changed to component suitable for the current URL by **Angular**.
@@ -258,10 +272,16 @@ export class UserComponent implements OnInit, OnDestroy {
 
 ## Handling query params during rerouting
 
-By default, if we navigate from a route with query params to another path, all parameters will be dropped. To prevent this, we can include addiotional property in the call to the `navigate()` function:
+By default, if we navigate from a route with query params to another path, all previous parameters will be dropped and new ones will be appended. To prevent this, we can include additional property in the call to the `navigate()` function:
 
 ```ts
 this.router.navigate(["add"], { relativeTo: this.currentRoute, queryParamsHandling: "preserve" })
+``` 
+
+Or, alternatively, we can combine both sets of parameters by using:
+
+```ts
+this.router.navigate(["add"], { relativeTo: this.currentRoute, queryParamsHandling: "merge" })
 ``` 
 
 # Nesting
@@ -310,3 +330,11 @@ const appRoutes = [
 ```
 
 > ❗ **Note**: Path using `**` wildcard must be defined as last in the `appRoutes` array, as routes are parsed from the top! ❗ 
+
+By default, redirect matches are found by prefix, which means that if we specify redirect for `""` (base) path, it will also fire for any other path, because each path starts with this base `/` part. To change this and make redirect work for only exact matches, we need to add such statement to the redirect configuration:
+
+```ts
+{ path: "", redirectTo: "home", pathMatch: "full" }
+```
+
+> **Note**: Default configuration is `pathMatch: "prefix"`
