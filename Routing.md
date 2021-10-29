@@ -284,6 +284,16 @@ Or, alternatively, we can combine both sets of parameters by using:
 this.router.navigate(["add"], { relativeTo: this.currentRoute, queryParamsHandling: "merge" })
 ``` 
 
+## Passing data to routes
+
+### Static data
+
+```ts
+{ path: "server", 
+```
+
+### Resolving dynamic data
+
 # Nesting
 
 Paths are very often multilevel structures. Our application can have main navigation and each subpage can have its own menu, where components may have additional options available under their own routes. In such (common) case, writing every possible route in the full form in `appRoutes` may lead to many typos and reduce readability of the code significantly. Thus, we can nest routes inside others to simply append additional part of the URL to the parent path. So, instead of declaring routes like this:
@@ -440,3 +450,5 @@ export class CanDeactivateGuardService implements CanDeactivate<CanComponentDeac
   }
 }
 ```
+
+To enable this guard, we must also add it to path's `canDeactivate` array in `appRoutes`.
