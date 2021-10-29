@@ -305,8 +305,8 @@ We can nest all path starting with `/users` in parent route:
 ```ts
 const appRoutes = [
   { path: "", component: HomepageComponent },
-  { path: "users", component: UsersComponent },
-  { path: "users/:userId", component: UserComponent, children: [
+  { path: "users", component: UsersComponent, children: [
+      { path: ":userId", component: UserComponent },
       { path: ":userId/settings", component: UserSettingsComponent },
       { path: "add", component: AddUserComponent },
       { path: ":userId/edit", component: EditUserComponent }  
@@ -338,3 +338,105 @@ By default, redirect matches are found by prefix, which means that if we specify
 ```
 
 > **Note**: Default configuration is `pathMatch: "prefix"`
+
+# Guards
+
+**Route guards** client-side mechanisms of restricting user access to certain routes. They are interfaces which tells router whether or not given user should be able to navigate to a particular path. Each guard is created as a service implementing guard interface. There are several types of guards:
+
+   - `CanActivate` - protects from accessing route and all its child routes,
+   - `CanActivateChild` - defined on a given route, protects only its children,
+   - `CanDeactivate` - protects route from being left,
+   - `CanLoad`
+   - `Resolve`
+
+## `canActivate` and `canActivateChild`
+
+Both `canActivate` and `canActivateChild` guards are used for protecting routes from unauthorized access. To implement them, we first need to create service implementing appropriate interfaces: `CanActivate` and/or `CanActivateChild`:
+
+```ts
+export class AuthGuardService implements CanActivate, CanActivateChild {
+  canActivate(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Observable<boolean> | Promise<boolean> | boolean { }
+
+  canActivateChild(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Observable<boolean> | Promise<boolean> | boolean { }
+}
+```
+
+Both functions take activated route and router state snaphots as parameters and return decision (`true`/`false`), either synchronously or asynchronously (wrapped in Observable or Promise). When we declare logic inside them, we then need to reference guards in `appRoutes`:
+
+```ts
+const appRoutes = [
+  { path: "", component: HomepageComponent },
+  { path: "users", component: UsersComponent, canActivate: [AuthGuardService], children: [
+      { path: ":userId", component: UserComponent },
+      { path: ":userId/settings", component: UserSettingsComponent },
+      { path: "add", component: AddUserComponent },
+      { path: ":userId/edit", component: EditUserComponent }  
+    ]
+  },
+  { path: "settings", component: SettingsComponent },
+]
+```
+
+From now on, all routes starting from `/users` (including base `/users`) will not be accesible if `canActivate` function returns `false`. If we use `canActivateChild` instead:
+
+```ts
+const appRoutes = [
+  { path: "", component: HomepageComponent },
+  { path: "users", component: UsersComponent, canActivateChild: [AuthGuardService], children: [
+      { path: ":userId", component: UserComponent },
+      { path: ":userId/settings", component: UserSettingsComponent },
+      { path: "add", component: AddUserComponent },
+      { path: ":userId/edit", component: EditUserComponent }  
+    ]
+  },
+  { path: "settings", component: SettingsComponent },
+]
+```
+
+the only difference will be that `/users` endpoint won't be protected, but all its children will.
+
+
+## `canDeactivate`
+
+The `canDeactivate` guard can be used to protect from unwanted or accidental leaving the current path (for example with unsaved changes). We can declare guard service similarly as previous guards, but there is one fundamental difference. Decision about deactivating route must be done based on data from the component, thus the logic must be stored within the component. Because `CanDeactivate` interface is a generic (it accepts type parameter) we must pass component type to it. We can solve this problem in more general manner by defining custom interface:
+
+```ts
+export interface CanComponentDeactivate {
+  canDeactivate: () => Observable<boolean> | Promise<boolean> | boolean
+}
+```
+
+And make our component implement it:
+
+```ts
+export class CustomComponent implements CanComponentDeactivate {
+  canDeactivate(): Observable<boolean> | Promise<boolean> | boolean {
+    if(<condition>) {
+      (...)
+      return false
+    }
+    else return true
+  }
+}
+```
+
+Now, we should be able to pass this interface as generic type to the `CanDeactivate` interface and use it with any component implementing `CanComponentDeactivate`.
+
+```ts
+export class CanDeactivateGuardService implements CanDeactivate<CanComponentDeactivate> {
+  canDeactivate(
+    component: CanComponentDeactivate
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot,
+    nextState?: RouterStateSnapshot
+  ): Observable<boolean> | Promise<boolean> | boolean { 
+    return component.canDeactivate()
+  }
+}
+```
