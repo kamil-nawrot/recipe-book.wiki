@@ -288,11 +288,70 @@ this.router.navigate(["add"], { relativeTo: this.currentRoute, queryParamsHandli
 
 ### Static data
 
+We can pass static data to the component using additional parameter in `appRoutes` path entry:
+
 ```ts
-{ path: "server", 
+{ path: "server", component: ServerComponent, data: { id: 1, name: "Dev Server" } }
+```
+
+And use it similarly to any other `currentRoute` properties: extracting them from snapshot or subscribing to an observable.
+
+```ts
+export class ServerComponent implements OnInit {
+
+  data: { id: number, name: string }
+
+  constructor(private currentRoute: ActivatedRoute) { }
+
+  ngOnInit(): void {
+    this.data = this.currentRoute.snapshot.data
+    this.currentRoute.data.subscribe((updatedData: Data) => {
+      this.data= updatedData
+    })
+  }
+}
 ```
 
 ### Resolving dynamic data
+
+If data is not dynamic, requires fetching or calculating, we can use resolver to resolve it dynamically and asynchronously. Resolver is a guard, service implementing `Resolve<>` interface that is responsible for collecting data and passing it down to the component. We can create resolver like this:
+
+```ts
+@Injectable({
+  providedIn: 'root'
+})
+export class ServerResolver implements Resolve<Server> {
+
+  constructor(private serversService: ServersService) { }
+
+  resolve(currentRoute: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<Server> | Promise<Server> | Server {
+    return this.serversService.getServer(+currentRoute.params["id"])
+  }
+}
+```
+
+And then bind it to certain path at `appRoutes` level:
+
+```ts
+{ path: "server", component: ServerComponent, resolve: { server: ServerResolver } }
+```
+
+We shall be, from now on, able to use data resolved by resolver in `ServerComponent`:
+
+```ts
+export class ServerComponent implements OnInit {
+  
+  server: Server
+
+  constructor(private serversService: ServersService, private currentRoute: ActivatedRoute, private router: Router) { }
+
+  ngOnInit() {
+    this.currentRoute.data.subscribe((data: Data) => {
+      this.server = data.server
+    })
+  }
+}
+```
 
 # Nesting
 
