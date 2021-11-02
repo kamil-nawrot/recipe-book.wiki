@@ -42,6 +42,12 @@ Observable may emit any number of data packages over time it exists. There is no
    - handling errors emitted from bound Observable,
    - handling completion of the Observable's existence.
 
+## Subject
+
+**Subject** is a special type of **Observable**. While normal Observables are unicast (each subscribing observer gets owns an independent execution of the **Observable**), **Subjects** may be multicasted. They behave similiarly to event emitters. We can use `next()` method directly on **Subject** to programmatically trigger emission of change.
+
+**Subjects** should be used instead of event emitters for cross-component component communicated whenever it's realized via services. Event binding that uses `@Output()` decorator cannot leverage **subject** mechanism.
+
 # Usage
 
 ## Subscribing to an Observable
