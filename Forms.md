@@ -314,6 +314,39 @@ Then, we must include custom validator in form control definition, so in `FormCo
 "username": new FormControl(null, [Validators.required, this.customValidator.bind(this)]
 ```
 
+### Asynchronous validation
+
+There are cases, where user input validation cannot be performed instantly. It may require reaching out to external server or perform time-consuming computations. In such cases, to validate controls without blocking the overall flow of the application, we can create asynchronous validators. They are also a function, but they should return a Promise, or an Observable, that wraps object returned normally by synchronous validator.
+
+```ts
+customAsyncValidator(control: FormControl): Promise<any> | Observable<any> {
+  return new Promise<any>(resolve => {
+    if (!customCondition) {
+      resolve({ "conditionNotMet": true })
+    }
+    else resolve(null)
+  })
+}
+```
+
+Or using Observables:
+
+```ts
+customAsyncValidator(control: FormControl): Promise<any> | Observable<any> {
+  return new Observable<any>(observer => {
+    if (!customCondition) {
+      observer.next({ "conditionNotMet": true })
+    }
+    else observer.next(null)
+    observer.complete()
+  })
+}
+```
+
+All asynchronous validators must be registered in third argument of form control constructor: asynchronous validator function or array of such functions. 
+
+When using async validators, one additional CSS class is added to form control: during waiting for response for async validator, form control gets `ng-pending` class, which is changed either to `ng-valid` or `ng-invalid` after validation is completed.
+
 ## Accessing controls
 
 To access form control state inside a template or in code, we can use helper function `get()` on `FormGroup` object.
@@ -325,7 +358,15 @@ To access form control state inside a template or in code, we can use helper fun
 
 We can pass name of the form control to it and then access any valid property of returned control. CSS classes describing current state of the control are added in the same way as previously, and they can be used in the same manner to style controls conditionally.
 
+## Error Handling
+
+As was mentioned before, each validator, built-in or custom, returns object with string denoting error code when validation fails. These error codes can be accessed from the `FormGroup` object and used to conditionally display error messages or react to those exceptions in any other suitable way.
+
+Errors can be found at form control level, in `errors` property. For example, to access errors related to `username` control, we must retrieve them from `form.controls.username.errors` - this should be object storing all errors raised by validators defined for this form control.
+
 ## Grouping
+
+### Control groups
 
 We can group form controls as was done in template-driven forms. First, we need to register new `FormGroup` inside main `FormGroup` storing whole form:
 
@@ -359,3 +400,92 @@ Then, we must reflect this structure in the template, by wrapping controls belon
 ```
 
 In order to access controls nested in form groups, we must use the whole path inside `get()` function. So now, instead of using plain `username`, we must write `userData.username` to access this form control.
+
+### Control arrays
+
+When we want to create multiple inputs of the same kind, for example by generating them dynamically, we can use `FormArray` aggregator instead of `FormGroup`. We can define array of controls in the constructor:
+
+```ts
+export class ReactiveFormComponent implements OnInit {
+  
+  form: FormGroup = new FormGroup({
+    "userData": new FormGroup({
+      "username": new FormControl(),
+      "email": new FormControl()
+    }),
+    "gender": new FormControl(),
+    "hobbies": new FormArray([])
+  })
+}
+```
+
+Then we need to synchronize it with the template. It can be done by simple addition of `formArrayName` directive to the wrapping element with `FormArray` name passed. If we want to loop through all controls stored in an array, we can use `*ngFor` directive together with utility `getControls()` method for retrieving all controls stored in this array. Such method can look like this:
+
+```ts
+getControls() {
+  return (<FormArray>this.signupForm.get("hobbies")).controls
+}
+```
+
+And be used within the template with binding array index as single control name using property binding:
+
+```html
+<section formArrayName="hobbies">
+  <div *ngFor="let hobbyControl of getControls(); index as i">
+    <input type="text" class="form-control" [formControlName]="i">
+  </div>
+  <button type="button" (click)="onAddHobby()">Add Hobby</button>
+</section>
+```
+
+Then, we can push new controls to the form array from any handler (for example on button click):
+
+```ts
+onAddHobby() {
+  (<FormArray>this.signupForm.get("hobbies")).push(new FormControl(null, Validators.required))
+}
+```
+
+## Observing form state 
+
+With reactive forms, we can monitor changes in form controls values or in overall state of the form.
+
+### Status changes
+
+To observe status changes, we can use an Observable available from the main `FormGroup` object:
+
+```ts
+this.form.statusChanges.subscribe(status => {
+  console.log(status)
+})
+```
+
+This will return textual indicator of form status:
+
+   - `INVALID` if the form is not valid
+   - `PENDING` if the form is waiting for a response from async validator,
+   - `VALID` if the form was validated correctly.
+
+### Value changes
+
+To observe changes in the values of form controls we can subscribe to `valueChanges` Observable, available on the whole form or on individual controls:
+
+```ts
+this.form.valueChanges.subscribe(values => {
+  console.log(values)
+})
+```
+
+This will emit value or object storing multiple values with each change done by the user on one of subscribed controls.
+
+## Setting and patching form values programatically
+
+We can use `setValue()` and `patchValue()` functions in the exact same way as in template-driven approach - these are functions that can be called directly on `FormGroup` object with form.
+
+## Resetting the form
+
+To reset a form, we also can use exactly the same function as previously:
+
+```ts
+this.form.reset()
+```
