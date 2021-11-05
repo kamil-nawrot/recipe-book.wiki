@@ -446,6 +446,8 @@ onAddHobby() {
 }
 ```
 
+We can also easily remove items from the array using `removeAt(index)` method, or clear the array completely with `clear()` method.
+
 ## Observing form state 
 
 With reactive forms, we can monitor changes in form controls values or in overall state of the form.
