@@ -39,3 +39,5 @@
       - [Navigation](/kamil-nawrot/recipe-book/wiki/Routing#redirects)
       - [Definition](/kamil-nawrot/recipe-book/wiki/Routing#guards)
    - [Forms](/kamil-nawrot/recipe-book/wiki/Forms)
+   - [Pipes](/kamil-nawrot/recipe-book/wiki/Pipes)
+   - [HTTP](/kamil-nawrot/recipe-book/wiki/Http)
