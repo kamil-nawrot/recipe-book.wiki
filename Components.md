@@ -291,10 +291,83 @@ ngOnChanges(changes: SimpleChanges) {
 }
 ```
 
-Parameter of type `SimpleChanges` stores list of previous and updated states of input properties that changed. Each item on that list has the type of `SimpleChange` that represent single input property. It consists of three properties:
+Parameter of type `SimpleChanges` stores list of previous and updated states of input properties that changed. Each item on that list has the type of `SimpleChange` that represents single input property. It consists of three properties:
 
 - `previousValue: any` - value of the property before the change,
 - `currentValue: any` - updated, new value of the property,
 - `firstChange: boolean` - flag for informing if this is first change of this property (`previousValue` is `undefined` then).
 
 We can use `isFirstChange()` method to check the value of `firstChange` flag.
+
+# Dynamic components
+
+For now, to display component in the application, it must be present in one of the templates. But sometimes, it would be more convenient to create components dynamically and inject them at runtime. It is the usecase for all kinds of alert, modal windows and other generic parts that are displayed in the response to some user actions. And **Angular** offers a way to to do so.
+
+Of course, it is possible to use `*ngIf` directive to add component to DOM and display it conditionally. It is correct solution, but not always suitable.  To programatically create a component, assuming we alreadfy created both parent and child components, we must first create component factory inside the parent and pass child type to it:
+
+```ts
+import { ChildComponent } from '../child.component';
+
+export class ParentComponent {
+  
+  constructor(private componentFactoryResolver: ComponentFactoryResolver)
+
+  onCreateComponentProgramatically() {
+    const childCmpFactory = this.componentFactoryResolver.resolveComponentFactory(ChildComponent)
+  }
+}
+```
+
+Then, we must mark a place in the template, where component should be injected. It's typically done with `<ng-template>` directive and custom placeholder directive used only to get access to this element container's reference:
+
+```ts
+@Directive({
+  selector: "[appPlaceholder]"
+})
+export class PlaceholderDirective {
+  constructor(viewContainerRef: ViewContainerRef) { }
+}
+```
+
+Marking place in HTML structure can be then done like this:
+
+```html
+<div>
+  (...)
+    <ng-template appPlaceholder></ng-template>
+  (...)
+</div>
+```
+
+Now, we are able to reach the view container reference in code and render child component within it:
+
+```ts
+import { ChildComponent } from '../child.component';
+
+export class ParentComponent {
+
+  @ViewChild(appPlaceholder) childCmpHost
+  
+  constructor(private componentFactoryResolver: ComponentFactoryResolver)
+
+  onCreateComponentProgramatically() {
+    const childCmpFactory = this.componentFactoryResolver.resolveComponentFactory(ChildComponent)
+    const hostViewContainerRef = this.childCmpHost.viewContainerRef
+    hostViewContainerRef.clear()
+    const componentRef = hostViewContainerRef.createComponent(childCmpFactory)
+  }
+}
+```
+
+> ❗ **Note**: In **Angular** versions <9, additional step of adding dynamically created component types to `entryComponents` array in `ngModule` is required! ❗ 
+
+With such setup, component should render in specified place on the time of `onCreateComponentProgramatically()` call. We can also use databinding with component created from the code by referencing its single instance:
+
+```ts
+componentRef.instance.boundProperty = "new property value"
+componentRef.instance.boundEvent.subscribe(data => {
+  console.log(data)
+})
+```
+
+> ❗ **Note**: Binding to event of programatically created component is the only valid use case of directly subscribing to event emitter! ❗ 
