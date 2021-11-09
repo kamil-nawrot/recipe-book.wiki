@@ -88,3 +88,14 @@ will install all packages required by **Angular Material** component library, an
 ### Updating project dependencies
 
 When new version of **Angular** framework is released, there may be a need to update it in existing project. We can do it smoothly with `ng update` command that will try to include all dependencies in newest version and will point out any problems or conflicts that occur along the way.
+
+### Automatic deployment
+
+**Angular CLI** offers a way to automate deployment process to some popular hosting services, including:
+
+   - Azure
+   - Firebase
+   - Netlify
+   - GitHub Pages
+
+To enable this feature, we must first add support library for selected hosting (according to [this list](https://next.angular.io/guide/deployment#automatic-deployment-with-the-cli)) and then simply run `ng deploy`. **Angular** will automatically take deployment process schema installed together with the library and perform all the steps, resulting in app successfully deployed to selected server.
