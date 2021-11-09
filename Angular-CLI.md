@@ -18,12 +18,22 @@ After installing CLI globally, it can be run from the terminal using `ng` comman
 
 `$ ng help`
 
-will display list of all available commands.
+will display list of all available commands. Moreover, `--help` flag can be used after any command to display options related to it.
 
 ### Setting up new project
 To create and start new blank Angular project, it is sufficient to enter:
 
 `$ ng new [PROJECT_NAME]`
+
+We can add bunch of useful flags to the `ng new` command including:
+
+   - `--inline-template` (or `-t`) - for including HTML template directly in component TS file instead of separate file,
+   - `--inline-styles` (or `-s`) - for adding styles also to TS file, instead of creating external stylesheet,
+   - `--dry-run` - for starting the process without creating actual files (to check the logs and decide if setup was correct),
+   - `--prefix` (or `-p`) - prefix added to all newly created component's selectors (`app` by default),
+   - `--skip-tests` - omit creation of `spec.ts` file for testing purposes,
+   - `--strict` - whether to use strict mode of TypeScript compiler,
+   - `--style` - file extension/preprocessor used for styling.
 
 Now tool will ask several question regarding the project's specifications and required features, namely:
 	- Would you like to add Angular routing? (y/N)
