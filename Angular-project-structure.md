@@ -19,6 +19,7 @@ After generating new project with `ng new` command, specified directory will be 
 ` |--- styles.css` - global styles \
 ` |--- test.ts` - main entry point for unit tests \
 ` | .browserslistrc` - list of all supported browsers for build system to adjust JS/CSS output \
+` | .editorconfig` - configuration of IDE code formatting \
 ` | angular.json` - CLI and project configuration, scripts \
 ` | karma.conf.js` - Karma (testing framework) configuration \
 ` | package.json` - list of dependencies and `npm` scripts \
