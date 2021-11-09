@@ -76,3 +76,15 @@ Set of things we can generate includes:
    - **interfaces** - `ng generate interface`
 
 And others, less frequently utilized parts.
+
+### Adding support for external libraries
+
+Some libraries will require more than installing via `npm` to work correctly within **Angular** application. In such cases, we can use `ng add` command to enable support for thrid party libraries. For example, running this command:
+
+`ng add @angular/material`
+
+will install all packages required by **Angular Material** component library, and update project's configuration in order to enable this library support.
+
+### Updating project dependencies
+
+When new version of **Angular** framework is released, there may be a need to update it in existing project. We can do it smoothly with `ng update` command that will try to include all dependencies in newest version and will point out any problems or conflicts that occur along the way.
