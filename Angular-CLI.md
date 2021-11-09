@@ -39,13 +39,40 @@ Now tool will ask several question regarding the project's specifications and re
 	- Would you like to add Angular routing? (y/N)
 	- Which stylesheet format would you like to use? (CSS, SCSS, Sass, Less, Stylus)
 
-After answering these questions, CLI should start generating new project. After it's completed, we need to move to the projects directory and run it:
+After answering these questions, CLI should start generating new project.
+
+### Serving new project
+
+After project is generated, we can move to newly created directory and run the development server hosting it:
 
 `$ cd [PROJECT_NAME]` \
 `$ ng serve`
+
+`ng serve` is a command for build and serving application with automatic rebuilds on file changes. This is the perfect solution for development purposes. It can be customized with optional flags, including:
+
+   - `--port` - to specify port to serve app (default is `:4200`),
+   - `--open` - automatically open the application.
 
 When the process finish, newly built site shall be available under `http://localhost:4200`. That's the best and most common way of generating Angular projects.
 
 <p align="center">
 	<img width="700px" src="https://angular.io/generated/images/guide/setup-local/app-works.png" />
 </p>
+
+### Generating new building blocks
+
+We can generate new **Angular** building blocks by using the following command:
+
+`ng generate <block-type> <name>`
+
+Set of things we can generate includes:
+
+   - **components** - `ng generate component`
+   - **directives** - `ng generate directive`
+   - **pipes** - `ng generate pipe`
+   - **services** - `ng generate service`
+   - **modules** - `ng generate module`
+   - **guards** - `ng generate guard`
+   - **interfaces** - `ng generate interface`
+
+And others, less frequently utilized parts.
