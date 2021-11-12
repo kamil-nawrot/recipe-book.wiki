@@ -21,6 +21,8 @@ and many other reasons. Thus, we need a way of communication between **Angular**
    - headers, for example `Content-Type` - metadata and configuration of the request;
    - body (for some types) - data payload that is passed together with the request.
 
+In order to utilize HTTP protocol in **Angular** application, it is necessary to include `HttpClientModule` in application module - it will allow us to inject the client inside the component and use it for sending request and processing responses.
+
 # Sending requests
 
 **Angular** ships with client that allows fast and easy request sending. To use it, we need to import `HttpClientModule` inside `AppModule` imports array, and import `HttpClient` inside the component where we want to send requests. Additionally, client must be injected in component's constructor:
@@ -43,7 +45,28 @@ export class CustomComponent {
 To send request of type `POST`, we can use `post()` method of `HttpClient`. We must provide two mandatory parameters: URL endpoint and body of the request. `post()` method returns an Observable with response to the request. **We must remember to subscribe to it, otherwise request won't be sent at all!**
 
 ```ts
-http.post("http://example-domain.com/example/endpoint/1", { username: "John Doe", age: 27 }).subscribe(response => {
+this.http.post(
+  "http://example-domain.com/example/endpoint/1", 
+  { username: "John Doe", age: 27 }
+).subscribe(response => {
+  console.log(response)
+})
+```
+
+## `GET` requests
+
+`GET` request are used to fetch data from the server. Thus, they do not require any payload - we must only specify URL endpoint of the resources we would like to retrieve. **Rule about the necessary subscription is still valid!**
+
+```ts
+this.http.get("http://example-domain.com/example/endpoint/1").subscribe(response => {
+  console.log(response)
+})
+```
+
+`get()` is a generic function, so to utilize TypeScript functionalities, we can pass expected type of the response to it:
+
+```ts
+this.http.get<User[]>("http://example-domain.com/example/endpoint/1").subscribe(response => {
   console.log(response)
 })
 ```
