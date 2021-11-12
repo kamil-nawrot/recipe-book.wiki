@@ -48,6 +48,10 @@ Observable may emit any number of data packages over time it exists. There is no
 
 **Subjects** should be used instead of event emitters for cross-component component communicated whenever it's realized via services. Event binding that uses `@Output()` decorator cannot leverage **subject** mechanism.
 
+### `BehaviorSubject`
+
+Another type of **Subject** is **Behavior Subject**. The main difference between it and standard **Subject** is that it automatically emits its current value to every new subscriber. Thus, we don't need to subscribe to the **subject** before the value was updated to receive information about its current status. Second difference is that `BehaviorSubject` requires initial value passed on the time of declaring it.
+
 # Usage
 
 ## Subscribing to an Observable
