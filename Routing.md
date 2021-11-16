@@ -452,6 +452,25 @@ const appRoutes = [
 ]
 ```
 
+Alternatively, instead of boolean value, we can return object of type `UrlTree` (possibly wrapped in Promise or Observable) to perform automatic redirection (f.e. returning user back to authentication page if they cannot enter specified route). We can do this by returning from `canActivate()`:
+
+```ts
+export class AuthGuard implements CanActivate {
+
+  constructor(private router: Router) { }
+  
+  canActivate(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree { 
+    (...)
+    return this.router.createUrlTree(["/auth"])
+  }
+}
+```
+
+> **Note**: `createUrlTree()` accepts parameter in the same form as in `navigate()` method!
+
 From now on, all routes starting from `/users` (including base `/users`) will not be accesible if `canActivate` function returns `false`. If we use `canActivateChild` instead:
 
 ```ts
