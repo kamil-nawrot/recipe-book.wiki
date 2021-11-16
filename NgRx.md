@@ -31,6 +31,10 @@ In **Angular**, by default state is managed mostly inside services. Small chunks
    - **reducers** - functions capturing actions, responsible for transitioning (updating) state,
    - **selectors** - functions used for retrieving intended parts of the state.
 
+To use **NgRx** in the project, it must be first installed:
+
+`npm install --save @ngrx/store`
+
 ### **NgRx** architecture
 
 <p align="center">
@@ -153,3 +157,12 @@ And pass this global state inside the module:
 ```ts
 StoreModule.forRoot(appReducer)
 ```
+
+# Side effects
+
+We call all operations performed within the application, that rely on external resources and intergrations, and uses data from outside function's argument list, **side effects**. HTTP requests, calls to database, using local storage or any other time-based actions are **side effects**. **NgRx** offers a method of handling such operations within the context of reactive store.
+
+To enable library for dealing with side effects from `NgRx`, we must install it:
+
+`npm install --save @nrgx/effects`
+
