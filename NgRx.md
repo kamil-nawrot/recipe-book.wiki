@@ -35,6 +35,14 @@ To use **NgRx** in the project, it must be first installed:
 
 `npm install --save @ngrx/store`
 
+We can also use additional command to auto matically set up initial store:
+
+`ng add @ngrx/store@latest`
+
+And also enable schematics in order to be able to generate **NgRx** building blocks using CLI:
+
+`ng add @ngrx/schematics@latest`
+
 ### **NgRx** architecture
 
 <p align="center">
